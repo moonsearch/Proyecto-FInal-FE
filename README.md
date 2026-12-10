@@ -1,3 +1,3 @@
 # Proyecto-FInal-FE
-Scripts proyecto final de fundamentos de enrutamiento.
+Scripts Proyecto Final de Fundamentos de Enrutamiento.
 Melanie Gómez 2026-0450
