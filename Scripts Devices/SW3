@@ -1,1 +1,70 @@
+enable
+configure terminal
+hostname SW3
+banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gomez Mora - 20260450#
+spanning-tree mode rapid-pvst
+
+vlan 2
+ name Servidores
+vlan 3
+ name Empleados
+vlan 4
+ name Finanzas
+vlan 5
+ name TI
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+vlan 998
+ name Parking
+exit
+
+! ---- LACP SW3 <-> SMC1----
+interface range GigabitEthernet0/1 - 2
+ channel-group 2 mode active
+ exit
+interface Port-channel2
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2-7
+ switchport nonegotiate
+ exit
+
+! ---- Puertos de acceso----
+interface range FastEthernet0/1 - 3
+ switchport mode access
+ switchport access vlan 2
+interface range FastEthernet0/4 - 8
+ switchport mode access
+ switchport access vlan 3
+interface range FastEthernet0/9 - 11
+ switchport mode access
+ switchport access vlan 4
+interface range FastEthernet0/12 - 13
+ switchport mode access
+ switchport access vlan 5
+interface range FastEthernet0/14 - 18
+ switchport mode access
+ switchport access vlan 6
+exit
+
+! ---- Seguridad de puertos y STP ----
+interface range FastEthernet0/1 - 18
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+
+! ---- Puertos sin uso ----
+interface range FastEthernet0/19 - 24
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+
 
