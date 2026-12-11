@@ -1,1 +1,100 @@
+enable
+configure terminal
+hostname SMC1
+banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora - 20260450#
+enable secret Cisco123
+ip domain-name itla.local
+username Admin secret Cisco123
+username 20260450 secret Cisco123
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+spanning-tree mode rapid-pvst
+ip routing
+
+vlan 2
+ name Servidores
+vlan 3
+ name Empleados
+vlan 4
+ name Finanzas
+vlan 5
+ name TI
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+vlan 998
+ name Parking
+exit
+
+interface vlan 2
+ ip address 4.50.74.129 255.255.255.128
+ no shutdown
+interface vlan 3
+ ip address 4.50.74.1 255.255.255.128
+ ip helper-address 4.50.75.97
+ no shutdown
+interface vlan 4
+ ip address 4.50.75.1 255.255.255.224
+ ip helper-address 4.50.75.97
+ no shutdown
+interface vlan 5
+ ip address 4.50.75.65 255.255.255.224
+ ip helper-address 4.50.75.97
+ no shutdown
+interface vlan 6
+ ip address 4.50.72.1 255.255.254.0
+ ip helper-address 4.50.75.97
+ no shutdown
+exit
+
+! ---- Enlace routed hacia R3 ----
+interface GigabitEthernet1/1/1
+ no switchport
+ ip address 4.50.75.98 255.255.255.252
+ no shutdown
+exit
+
+
+interface range GigabitEthernet1/0/22 - 23
+ channel-group 2 mode active
+ exit
+interface Port-channel2
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2-7
+ switchport nonegotiate
+ exit
+
+! ---- Trunk hacia el switch de APs/WLC ----
+interface GigabitEthernet1/0/24
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 6,7
+ switchport nonegotiate
+ exit
+
+! ---- Puertos sin uso ----
+interface range GigabitEthernet1/0/1 - 21
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+
+no ip dhcp snooping information option
+ip dhcp snooping
+ip dhcp snooping vlan 2-6
+interface range Port-channel2 , GigabitEthernet1/0/24 , GigabitEthernet1/1/1
+ ip dhcp snooping trust
+ ip arp inspection trust
+ exit
+ip arp inspection vlan 2-6
+
+ip route 0.0.0.0 0.0.0.0 4.50.75.97
+end
+
 
