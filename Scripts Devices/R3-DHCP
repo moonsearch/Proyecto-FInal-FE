@@ -1,1 +1,76 @@
-
+enable
+configure terminal
+hostname R3-DHCP
+banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora - 20260450#
+ 
+! ---------- Enlaces ----------
+interface GigabitEthernet0/0/0
+ description A R1
+ ip address 4.50.75.101 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1/0
+ description A R2
+ ip address 4.50.75.105 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2/0
+ description A SMC1
+ ip address 4.50.75.97 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/3/0
+ description A ISP
+ ip address 209.165.200.225 255.255.255.248
+ no shutdown
+exit
+ 
+! ---------- DHCP: exclusiones ----------
+ip dhcp excluded-address 4.50.74.1 4.50.74.10
+ip dhcp excluded-address 4.50.75.1 4.50.75.5
+ip dhcp excluded-address 4.50.75.65 4.50.75.70
+ip dhcp excluded-address 4.50.72.1 4.50.72.20
+ip dhcp excluded-address 4.50.64.1 4.50.64.10
+ip dhcp excluded-address 4.50.75.33 4.50.75.40
+ 
+! ---------- DHCP: pools ----------
+ip dhcp pool EMPLEADOS_V3
+ network 4.50.74.0 255.255.255.128
+ default-router 4.50.74.1
+ dns-server 4.50.74.131
+ip dhcp pool FINANZAS_V4
+ network 4.50.75.0 255.255.255.224
+ default-router 4.50.75.1
+ dns-server 4.50.74.131
+ip dhcp pool TI_V5
+ network 4.50.75.64 255.255.255.224
+ default-router 4.50.75.65
+ dns-server 4.50.74.131
+ip dhcp pool WIFI_V6
+ network 4.50.72.0 255.255.254.0
+ default-router 4.50.72.1
+ dns-server 4.50.74.131
+ip dhcp pool DOCENTES_V300
+ network 4.50.64.0 255.255.248.0
+ default-router 4.50.64.1
+ dns-server 4.50.74.131
+ip dhcp pool ACADEMICOS_V500
+ network 4.50.75.32 255.255.255.224
+ default-router 4.50.75.33
+ dns-server 4.50.74.131
+exit
+ 
+! ---------- Rutas estaticas ----------
+! Redes detras de SMC1
+ip route 4.50.74.0 255.255.255.0 4.50.75.98
+ip route 4.50.75.0 255.255.255.224 4.50.75.98
+ip route 4.50.75.64 255.255.255.224 4.50.75.98
+ip route 4.50.72.0 255.255.254.0 4.50.75.98
+! Redes HSRP: R2 principal, R1 respaldo (AD 10)
+ip route 4.50.64.0 255.255.248.0 4.50.75.106
+ip route 4.50.64.0 255.255.248.0 4.50.75.102 10
+ip route 4.50.75.32 255.255.255.224 4.50.75.106
+ip route 4.50.75.32 255.255.255.224 4.50.75.102 10
+ip route 4.50.75.112 255.255.255.248 4.50.75.106
+ip route 4.50.75.112 255.255.255.248 4.50.75.102 10
+! Ruta por defecto hacia el ISP
+ip route 0.0.0.0 0.0.0.0 209.165.200.226
+end
+copy running-config startup-config
