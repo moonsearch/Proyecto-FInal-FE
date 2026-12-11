@@ -1,1 +1,35 @@
+hostname R1
+banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora -  20260450#
+
+interface GigabitEthernet0/0/0
+ description A R3
+ ip address 4.50.75.102 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/0
+ description Trunk a SW1
+ no ip address
+ no shutdown
+interface GigabitEthernet0/0.300
+ encapsulation dot1Q 300
+ ip address 4.50.64.2 255.255.248.0
+ ip helper-address 4.50.75.101
+ standby 300 ip 4.50.64.1
+ standby 300 priority 100
+ standby 300 preempt
+interface GigabitEthernet0/0.500
+ encapsulation dot1Q 500
+ ip address 4.50.75.34 255.255.255.224
+ ip helper-address 4.50.75.101
+ standby 500 ip 4.50.75.33
+ standby 500 priority 100
+ standby 500 preempt
+interface GigabitEthernet0/0.999
+ encapsulation dot1Q 999 native
+ ip address 4.50.75.114 255.255.255.248
+ standby 999 ip 4.50.75.113
+ standby 999 priority 100
+ standby 999 preempt
+exit
+ip route 0.0.0.0 0.0.0.0 4.50.75.101
+end
 
