@@ -1,1 +1,47 @@
+enable
+configure terminal
+hostname SW4
+banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora - 20260450#
+spanning-tree mode rapid-pvst
+vlan 6
+ name WIFI
+vlan 7
+ name Nativa
+vlan 998
+ name Parking
+exit
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 6,7
+ switchport nonegotiate
+ exit
+
+interface range FastEthernet0/1 - 5
+ switchport mode access
+ switchport access vlan 6
+ switchport nonegotiate
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/6 - 24 , GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 998
+ shutdown
+ exit
+
+interface GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 6
+ switchport nonegotiate
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+end
+copy running-config startup-config
 
