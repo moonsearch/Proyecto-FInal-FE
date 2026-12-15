@@ -1,1 +1,80 @@
 
+hostname R2
+spanning-tree mode pvst
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/1
+ description Trunk a SW2
+ no ip address
+ duplex auto
+ speed auto
+
+interface GigabitEthernet0/1.300
+ encapsulation dot1Q 300
+ ip address 4.50.64.3 255.255.248.0
+ ip helper-address 4.50.75.105
+ standby version 2
+ standby 300 ip 4.50.64.1
+ standby 300 priority 110
+ standby 300 preempt
+
+interface GigabitEthernet0/1.500
+ encapsulation dot1Q 500
+ ip address 4.50.75.35 255.255.255.224
+ ip helper-address 4.50.75.105
+ standby version 2
+ standby 500 ip 4.50.75.33
+ standby 500 priority 110
+ standby 500 preempt
+
+interface GigabitEthernet0/1.999
+ encapsulation dot1Q 999 native
+ ip address 4.50.75.115 255.255.255.248
+ standby version 2
+ standby 999 ip 4.50.75.113
+ standby 999 priority 110
+ standby 999 preempt
+
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+
+interface GigabitEthernet0/0/0
+ no ip address
+ shutdown
+
+interface GigabitEthernet0/1/0
+ description A R3
+ ip address 4.50.75.106 255.255.255.252
+
+interface GigabitEthernet0/2/0
+ no ip address
+ shutdown
+
+interface GigabitEthernet0/3/0
+ no ip address
+ shutdown
+
+interface Vlan1
+ no ip address
+ shutdown
+ip classless
+ip route 0.0.0.0 0.0.0.0 4.50.75.105 
+
+ip flow-export version 9
+
+banner motd#ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora- MATRICULA#
+
+line con 0
+
+line aux 0
+
+line vty 0 4
+ login
+
