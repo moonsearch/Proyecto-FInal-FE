@@ -69,11 +69,11 @@ no shutdown
 exit
 
 interface vlan 999
-ip address 5.35.75.116 255.255.255.240
+ip address 4.50.75.116 255.255.255.240
 no shutdown
 exit
 
-ip default-gateway 5.35.75.113
+ip default-gateway 4.50.75.113
 no ip dhcp snooping
 no ip dhcp snooping vlan 300,500
 no ip dhcp snooping information option
