@@ -1,75 +1,95 @@
-hostname Switch
-spanning-tree mode pvst
-spanning-tree extend system-id
-!
-interface FastEthernet0/1
-!
-interface FastEthernet0/2
-!
-interface FastEthernet0/3
-!
-interface FastEthernet0/4
-!
-interface FastEthernet0/5
- switchport access vlan 300
- switchport mode access
- switchport nonegotiate
- switchport port-security
- switchport port-security maximum 2
- switchport port-security mac-address sticky 
- switchport port-security mac-address sticky 00E0.F922.81C0
- spanning-tree portfast
- spanning-tree bpduguard enable
-!
-interface FastEthernet0/6
-!
-interface FastEthernet0/7
-!
-interface FastEthernet0/8
-!
-interface FastEthernet0/9
-!
-interface FastEthernet0/10
-!
-interface FastEthernet0/11
-!
-interface FastEthernet0/12
-!
-interface FastEthernet0/13
-!
-interface FastEthernet0/14
-!
-interface FastEthernet0/15
-!
-interface FastEthernet0/16
-!
-interface FastEthernet0/17
-!
-interface FastEthernet0/18
-!
-interface FastEthernet0/19
-!
-interface FastEthernet0/20
-!
-interface FastEthernet0/21
-!
-interface FastEthernet0/22
-!
-interface FastEthernet0/23
-!
-interface FastEthernet0/24
-!
-interface GigabitEthernet0/1
-!
-interface GigabitEthernet0/2
-!
-interface Vlan1
- no ip address
- shutdown
-
-line con 0
-!
-line vty 0 4
- login
-line vty 5 15
- login
+enable
+configure terminal
+hostname SW2
+no ip domain-lookup
+banner motd #Acceso restringido - Diego Tineo - 20260535#
+enable secret Cisco123
+service password-encryption
+line console 0
+password Cisco123
+login
+exit
+line vty 0 15
+password Cisco123
+login
+exit
+vlan 300
+name Docentes_Estudiantes
+vlan 500
+name Academicos
+vlan 999
+name Admin_Nativa
+exit
+spanning-tree mode rapid-pvst
+spanning-tree vlan 300,500,999 root primary
+interface gi0/1
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+switchport nonegotiate
+no shutdown
+exit
+interface range fa0/23-24
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+switchport nonegotiate
+channel-group 1 mode active
+no shutdown
+exit
+interface port-channel 1
+switchport mode trunk
+switchport trunk native vlan 999
+switchport trunk allowed vlan 300,500,999
+switchport nonegotiate
+no shutdown
+exit
+interface range fa0/9, fa0/17
+switchport mode access
+switchport access vlan 500
+exit
+interface range fa0/5-6, fa0/20
+switchport mode access
+switchport access vlan 300
+exit
+interface range fa0/5-6, fa0/9, fa0/17, fa0/20
+switchport nonegotiate
+spanning-tree portfast
+spanning-tree bpduguard enable
+switchport port-security
+switchport port-security maximum 2
+switchport port-security mac-address sticky
+switchport port-security violation shutdown
+no shutdown
+exit
+interface vlan 999
+ip address 5.35.75.117 255.255.255.240
+no shutdown
+exit
+ip default-gateway 5.35.75.113
+no ip dhcp snooping
+no ip dhcp snooping vlan 300,500
+no ip dhcp snooping information option
+interface gi0/1
+ip dhcp snooping trust
+ip arp inspection trust
+exit
+interface range fa0/23-24
+ip dhcp snooping trust
+ip arp inspection trust
+exit
+interface range fa0/5-6, fa0/9, fa0/17, fa0/20
+ip dhcp snooping limit rate 15
+exit
+no ip arp inspection vlan 300,500
+interface range fa0/1-4, fa0/7-8, fa0/10-16, fa0/18-19, fa0/21-22
+switchport mode access
+switchport access vlan 999
+shutdown
+exit
+interface gi0/2
+switchport mode access
+switchport access vlan 999
+shutdown
+end
+wr
