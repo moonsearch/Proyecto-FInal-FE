@@ -1,100 +1,99 @@
 enable
 configure terminal
 hostname SMC1
-banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora - 20260450#
+no ip domain-lookup
+banner motd #Acceso restringido - Melanie Gómez 20260450#
 enable secret Cisco123
-ip domain-name itla.local
+service password-encryption
+line console 0
+password Cisco123
+login
+exit
+ip domain-name itla.edu.do
 username Admin secret Cisco123
-username 20260450 secret Cisco123
-crypto key generate rsa modulus 1024
+username 20260535 secret Cisco123
+crypto key generate rsa
+2048
+
+
 ip ssh version 2
 line vty 0 15
- login local
- transport input ssh
- exit
-spanning-tree mode rapid-pvst
-ip routing
-
+login local
+transport input ssh
+exit
 vlan 2
- name Servidores
+name Servidores
 vlan 3
- name Empleados
+name Empleados
 vlan 4
- name Finanzas
+name Finanzas
 vlan 5
- name TI
+name TI
 vlan 6
- name WIFI
+name WIFI
 vlan 7
- name Nativa
-vlan 998
- name Parking
+name Nativa
 exit
-
+spanning-tree mode rapid-pvst
+spanning-tree vlan 2-7 root primary
+ip routing
 interface vlan 2
- ip address 4.50.74.129 255.255.255.128
- no shutdown
+ip address 5.35.74.129 255.255.255.128
+ip helper-address 5.35.75.97
+no shutdown
+exit
 interface vlan 3
- ip address 4.50.74.1 255.255.255.128
- ip helper-address 4.50.75.97
- no shutdown
+ip address 5.35.74.1 255.255.255.128
+ip helper-address 5.35.75.97
+no shutdown
+exit
 interface vlan 4
- ip address 4.50.75.1 255.255.255.224
- ip helper-address 4.50.75.97
- no shutdown
+ip address 5.35.75.1 255.255.255.224
+ip helper-address 5.35.75.97
+no shutdown
+exit
 interface vlan 5
- ip address 4.50.75.65 255.255.255.224
- ip helper-address 4.50.75.97
- no shutdown
+ip address 5.35.75.65 255.255.255.224
+ip helper-address 5.35.75.97
+no shutdown
+exit
 interface vlan 6
- ip address 4.50.72.1 255.255.254.0
- ip helper-address 4.50.75.97
- no shutdown
+ip address 5.35.72.1 255.255.254.0
+ip helper-address 5.35.75.97
+no shutdown
 exit
-
-! ---- Enlace routed hacia R3 ----
-interface GigabitEthernet1/1/1
- no switchport
- ip address 4.50.75.98 255.255.255.252
- no shutdown
+interface gi1/1/1
+no switchport
+ip address 5.35.75.98 255.255.255.252
+no shutdown
 exit
-
-
-interface range GigabitEthernet1/0/22 - 23
- channel-group 2 mode active
+ip route 0.0.0.0 0.0.0.0 5.35.75.97
+interface range gi1/0/22-23
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 2-7
+switchport nonegotiate
+channel-group 2 mode active
+no shutdown
  exit
-interface Port-channel2
+interface port-channel 2
  switchport mode trunk
  switchport trunk native vlan 7
  switchport trunk allowed vlan 2-7
  switchport nonegotiate
+ no shutdown
  exit
-
-! ---- Trunk hacia el switch de APs/WLC ----
-interface GigabitEthernet1/0/24
+interface gi1/0/24
  switchport mode trunk
  switchport trunk native vlan 7
- switchport trunk allowed vlan 6,7
+ switchport trunk allowed vlan 2-7
  switchport nonegotiate
+ no shutdown
  exit
-
-! ---- Puertos sin uso ----
-interface range GigabitEthernet1/0/1 - 21
- switchport mode access
- switchport access vlan 998
- shutdown
- exit
-
-no ip dhcp snooping information option
-ip dhcp snooping
-ip dhcp snooping vlan 2-6
-interface range Port-channel2 , GigabitEthernet1/0/24 , GigabitEthernet1/1/1
- ip dhcp snooping trust
- ip arp inspection trust
- exit
-ip arp inspection vlan 2-6
-
-ip route 0.0.0.0 0.0.0.0 4.50.75.97
+interface range gi1/0/1-21, gi1/1/2-4
+switchport mode access
+switchport access vlan 7
+shutdown
 end
-
+wr
 
