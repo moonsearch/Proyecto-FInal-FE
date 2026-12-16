@@ -1,47 +1,95 @@
 enable
 configure terminal
 hostname SW4
-banner motd #ACCESO RESTRINGIDO - Melanie Natasha Gómez Mora - 20260450#
-spanning-tree mode rapid-pvst
-vlan 6
- name WIFI
-vlan 7
- name Nativa
-vlan 998
- name Parking
+no ip domain-lookup
+banner motd #Acceso restringido - Melanie Natasha Gómez Mora#
+enable secret Cisco123
+service password-encryption
+line console 0
+password Cisco123
+login
 exit
-
-interface GigabitEthernet0/1
- switchport mode trunk
- switchport trunk native vlan 7
- switchport trunk allowed vlan 6,7
- switchport nonegotiate
- exit
-
-interface range FastEthernet0/1 - 5
+line vty 0 15
+password Cisco123
+login
+exit
+vlan 6
+name WIFI
+vlan 7
+name Nativa
+exit
+spanning-tree mode rapid-pvst
+interface gi0/1
+switchport mode trunk
+switchport trunk native vlan 7
+switchport trunk allowed vlan 2-7
+switchport nonegotiate
+no shutdown
+exit
+interface gi0/2
  switchport mode access
  switchport access vlan 6
  switchport nonegotiate
+ spanning-tree portfast
+ spanning-tree bpduguard enable
  switchport port-security
  switchport port-security maximum 2
- switchport port-security violation shutdown
  switchport port-security mac-address sticky
- spanning-tree portfast
- spanning-tree bpduguard enable
+ switchport port-security violation shutdown
+ no shutdown
  exit
-interface range FastEthernet0/6 - 24 , GigabitEthernet0/2
- switchport mode access
- switchport access vlan 998
- shutdown
- exit
-
-interface GigabitEthernet0/2
+interface range fa0/2-3
  switchport mode access
  switchport access vlan 6
  switchport nonegotiate
  spanning-tree portfast
  spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ no shutdown
+ exit
+ 
+no ip dhcp snooping
+no ip dhcp snooping vlan 6
+no ip dhcp snooping information option
+interface gi0/1
+ip dhcp snooping trust
+ip arp inspection trust
+exit
+
+interface fa0/1
+switchport mode access
+switchport access vlan 7
+shutdown
+exit
+
+interface gi0/2
+ip arp inspection trust
+exit
+interface range fa0/2-3
+ip dhcp snooping limit rate 15
+exit
+ 
+no ip arp inspection vlan 6
+interface range fa0/4-24
+switchport mode access
+switchport access vlan 7
+shutdown
+end
+wr
+
+int g0/2
+shutdown
+no switchport port-security
+no shutdown
+
+interface range fa0/2-3
+ shutdown
+ no switchport port-security
+ no switchport port-security mac-address sticky
  no shutdown
 end
-copy running-config startup-config
+wr
 
