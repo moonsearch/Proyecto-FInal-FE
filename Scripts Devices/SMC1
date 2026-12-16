@@ -11,7 +11,7 @@ login
 exit
 ip domain-name itla.edu.do
 username Admin secret Cisco123
-username 20260535 secret Cisco123
+username 20260450 secret Cisco123
 crypto key generate rsa
 2048
 
