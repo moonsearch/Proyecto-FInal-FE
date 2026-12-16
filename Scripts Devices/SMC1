@@ -38,36 +38,36 @@ spanning-tree mode rapid-pvst
 spanning-tree vlan 2-7 root primary
 ip routing
 interface vlan 2
-ip address 5.35.74.129 255.255.255.128
-ip helper-address 5.35.75.97
+ip address 4.50.74.129 255.255.255.128
+ip helper-address 4.50.75.97
 no shutdown
 exit
 interface vlan 3
-ip address 5.35.74.1 255.255.255.128
-ip helper-address 5.35.75.97
+ip address 4.50.74.1 255.255.255.128
+ip helper-address 4.50.75.97
 no shutdown
 exit
 interface vlan 4
-ip address 5.35.75.1 255.255.255.224
-ip helper-address 5.35.75.97
+ip address 4.50.75.1 255.255.255.224
+ip helper-address 4.50.75.97
 no shutdown
 exit
 interface vlan 5
-ip address 5.35.75.65 255.255.255.224
-ip helper-address 5.35.75.97
+ip address 4.50.75.65 255.255.255.224
+ip helper-address 4.50.75.97
 no shutdown
 exit
 interface vlan 6
-ip address 5.35.72.1 255.255.254.0
-ip helper-address 5.35.75.97
+ip address 4.50.72.1 255.255.254.0
+ip helper-address 4.50.75.97
 no shutdown
 exit
 interface gi1/1/1
 no switchport
-ip address 5.35.75.98 255.255.255.252
+ip address 4.50.75.98 255.255.255.252
 no shutdown
 exit
-ip route 0.0.0.0 0.0.0.0 5.35.75.97
+ip route 0.0.0.0 0.0.0.0 4.50.75.97
 interface range gi1/0/22-23
 switchport mode trunk
 switchport trunk native vlan 7
