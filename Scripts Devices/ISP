@@ -24,6 +24,6 @@ interface gi0/0
 ip address 8.8.8.1 255.255.255.0
 no shutdown
 exit
-ip route 5.35.64.0 255.255.240.0 209.165.200.225
+ip route 4.50.64.0 255.255.240.0 209.165.200.225
 end
 wr
