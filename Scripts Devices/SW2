@@ -2,7 +2,7 @@ enable
 configure terminal
 hostname SW2
 no ip domain-lookup
-banner motd #Acceso restringido - Diego Tineo - 20260535#
+banner motd #Acceso restringido - Melanie Gómez - 20260450#
 enable secret Cisco123
 service password-encryption
 line console 0
