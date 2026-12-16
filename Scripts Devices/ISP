@@ -1,0 +1,29 @@
+
+enable
+configure terminal
+hostname ISP
+no ip domain-lookup
+banner motd #Acceso restringido - Melanie Gómez - 20260450#
+enable secret Cisco123
+service password-encryption
+line console 0
+password Cisco123
+login
+exit
+line vty 0 15
+password Cisco123
+login
+exit
+
+interface gi0/0/0
+ip address 209.165.200.226 255.255.255.248
+no shutdown
+exit
+
+interface gi0/0
+ip address 8.8.8.1 255.255.255.0
+no shutdown
+exit
+ip route 5.35.64.0 255.255.240.0 209.165.200.225
+end
+wr
