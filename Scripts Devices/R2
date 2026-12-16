@@ -21,35 +21,35 @@ exit
 
 interface gi0/1.300
 encapsulation dot1Q 300
-ip address 5.35.64.3 255.255.248.0
-standby 30 ip 5.35.64.1
+ip address 4.50.64.3 255.255.248.0
+standby 30 ip 4.50.64.1
 standby 30 priority 150
 standby 30 preempt
-ip helper-address 5.35.75.105
+ip helper-address 4.50.75.105
 exit
 
 interface gi0/1.500
 encapsulation dot1Q 500
-ip address 5.35.75.35 255.255.255.224
-standby 50 ip 5.35.75.33
+ip address 4.50.75.35 255.255.255.224
+standby 50 ip 4.50.75.33
 standby 50 priority 150
 standby 50 preempt
-ip helper-address 5.35.75.105
+ip helper-address 4.50.75.105
 exit
 
 interface gi0/1.999
 encapsulation dot1Q 999 native
-ip address 5.35.75.115 255.255.255.240
-standby 99 ip 5.35.75.113
+ip address 4.50.75.115 255.255.255.240
+standby 99 ip 4.50.75.113
 standby 99 priority 150
 standby 99 preempt
-ip helper-address 5.35.75.105
+ip helper-address 4.50.75.105
 exit
 
 interface gi0/1/0
-ip address 5.35.75.106 255.255.255.252
+ip address 4.50.75.106 255.255.255.252
 no shutdown
 exit
-ip route 0.0.0.0 0.0.0.0 5.35.75.105
+ip route 0.0.0.0 0.0.0.0 4.50.75.105
 end
 
