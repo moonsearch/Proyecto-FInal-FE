@@ -74,7 +74,7 @@ no shutdown
 exit
 
 ip default-gateway 5.35.75.113
-ip dhcp snooping
+no ip dhcp snooping
 no ip dhcp snooping vlan 300,500
 no ip dhcp snooping information option
 
